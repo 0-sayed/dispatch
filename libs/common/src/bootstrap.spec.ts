@@ -67,7 +67,7 @@ describe('startHttpService', () => {
     expect(app.listen).toHaveBeenCalledWith(4100);
   });
 
-  it.each(['', 'abc', '4100.5', '65536'])(
+  it.each(['', '0', 'abc', '4100.5', '65536'])(
     'rejects invalid configured HTTP port %j before creating the app',
     async (port) => {
       await expect(

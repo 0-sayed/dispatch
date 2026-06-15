@@ -22,7 +22,7 @@ function coerceHttpPort(port: string): number {
   if (
     port.trim() === '' ||
     !Number.isInteger(numericPort) ||
-    numericPort < 0 ||
+    numericPort <= 0 ||
     numericPort > 65_535
   ) {
     throw new Error(`Invalid HTTP service port: ${JSON.stringify(port)}`);
