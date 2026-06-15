@@ -66,4 +66,21 @@ describe('startHttpService', () => {
     });
     expect(app.listen).toHaveBeenCalledWith(4100);
   });
+
+  it.each(['', 'abc', '4100.5', '65536'])(
+    'rejects invalid configured HTTP port %j before creating the app',
+    async (port) => {
+      await expect(
+        startHttpService(TestModule, {
+          docs: {
+            title: 'Dispatch Test API',
+            description: 'Test service API.',
+          },
+          port,
+        }),
+      ).rejects.toThrow(`Invalid HTTP service port: ${JSON.stringify(port)}`);
+
+      expect(mocks.nestFactoryCreate).not.toHaveBeenCalled();
+    },
+  );
 });

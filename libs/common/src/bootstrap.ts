@@ -16,11 +16,26 @@ export interface StartHttpServiceOptions {
   docs: HttpServiceDocsOptions;
 }
 
+function coerceHttpPort(port: string): number {
+  const numericPort = Number(port);
+
+  if (
+    port.trim() === '' ||
+    !Number.isInteger(numericPort) ||
+    numericPort < 0 ||
+    numericPort > 65_535
+  ) {
+    throw new Error(`Invalid HTTP service port: ${JSON.stringify(port)}`);
+  }
+
+  return numericPort;
+}
+
 export async function startHttpService(
   moduleRef: Type<unknown>,
   { port, docs }: StartHttpServiceOptions,
 ): Promise<void> {
-  const numericPort = Number(port);
+  const numericPort = coerceHttpPort(port);
   const app = await NestFactory.create<NestExpressApplication>(moduleRef, {
     bufferLogs: true,
   });
