@@ -46,10 +46,10 @@ Every output may be reviewed by a senior engineer. Shortcuts, hand-waving, and p
 ## API And Runtime Conventions
 
 - HTTP apps expose Swagger UI at `/docs` and OpenAPI JSON at `/docs-json`.
-- Scaffold-level health endpoints live under `/health`.
+- Bootstrap-level health endpoints live under `/health`.
 - Use `DispatchLoggingModule` for Nest apps that need structured logging.
 - Preserve graceful shutdown hooks in app entrypoints.
-- Keep feature behavior out of scaffold-only changes.
+- Keep feature behavior out of bootstrap-only changes.
 
 ## Testing Conventions
 

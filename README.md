@@ -37,7 +37,7 @@ cp .env.example .env
 make infra
 ```
 
-HTTP apps expose scaffold docs at `/docs`, OpenAPI JSON at `/docs-json`, and health at `/health`.
+HTTP apps expose bootstrap docs at `/docs`, OpenAPI JSON at `/docs-json`, and health at `/health`.
 
 ## Commands
 
