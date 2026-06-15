@@ -37,7 +37,7 @@ describe('Auth API', () => {
       });
   });
 
-  it('exposes OpenAPI JSON for scaffold endpoints', async () => {
+  it('exposes OpenAPI JSON for bootstrap endpoints', async () => {
     await request(app.getHttpServer())
       .get('/docs-json')
       .expect(200)

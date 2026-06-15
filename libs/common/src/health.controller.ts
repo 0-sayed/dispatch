@@ -9,13 +9,13 @@ import {
 type HealthStatus = 'ok';
 
 class HealthResponseDto {
-  @ApiProperty({ example: 'ok' })
+  @ApiProperty({ enum: ['ok'], example: 'ok', type: String })
   declare status: HealthStatus;
 
-  @ApiProperty({ example: '2026-05-18T00:00:00.000Z' })
+  @ApiProperty({ example: '2026-05-18T00:00:00.000Z', type: String })
   declare timestamp: string;
 
-  @ApiProperty({ example: 42 })
+  @ApiProperty({ example: 42, type: Number })
   declare uptimeSeconds: number;
 }
 
