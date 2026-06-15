@@ -64,6 +64,6 @@ describe('startHttpService', () => {
       title: 'Dispatch Test API',
       description: 'Test service API.',
     });
-    expect(app.listen).toHaveBeenCalledWith('4100');
+    expect(app.listen).toHaveBeenCalledWith(4100);
   });
 });

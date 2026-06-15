@@ -20,6 +20,7 @@ export async function startHttpService(
   moduleRef: Type<unknown>,
   { port, docs }: StartHttpServiceOptions,
 ): Promise<void> {
+  const numericPort = Number(port);
   const app = await NestFactory.create<NestExpressApplication>(moduleRef, {
     bufferLogs: true,
   });
@@ -28,5 +29,5 @@ export async function startHttpService(
   app.enableShutdownHooks();
   setupOpenApiDocs(app, docs);
 
-  await app.listen(port);
+  await app.listen(numericPort);
 }
