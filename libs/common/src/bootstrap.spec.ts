@@ -46,9 +46,6 @@ describe('startHttpService', () => {
   });
 
   it('creates a buffered Nest app, binds the pino logger, configures docs, and listens on the resolved port', async () => {
-    const { Logger } = await import('nestjs-pino');
-    const { setupOpenApiDocs } = await import('./openapi.js');
-
     await startHttpService(TestModule, {
       docs: {
         title: 'Dispatch Test API',
@@ -60,10 +57,10 @@ describe('startHttpService', () => {
     expect(mocks.nestFactoryCreate).toHaveBeenCalledWith(TestModule, {
       bufferLogs: true,
     });
-    expect(app.get).toHaveBeenCalledWith(Logger);
+    expect(app.get).toHaveBeenCalledWith(mocks.Logger);
     expect(app.useLogger).toHaveBeenCalledWith('logger-instance');
     expect(app.enableShutdownHooks).toHaveBeenCalledOnce();
-    expect(setupOpenApiDocs).toHaveBeenCalledWith(app, {
+    expect(mocks.setupOpenApiDocs).toHaveBeenCalledWith(app, {
       title: 'Dispatch Test API',
       description: 'Test service API.',
     });
